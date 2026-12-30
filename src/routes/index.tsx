@@ -12,6 +12,7 @@ export const Route = createFileRoute('/')({
     { property: 'og:title', content: 'Pranaya Nanda Interiors — Spaces with Soul' },
     { property: 'og:description', content: 'Warmth in every material. Intention in every detail. Explore the interior design portfolio of Pranaya Nanda.' },
     { property: 'og:type', content: 'website' },
+    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
   component: Portfolio,
@@ -50,7 +51,7 @@ function Portfolio() {
     <div className="portfolio" ref={rootRef} data-portfolio-version="2" data-hydrated={hydrated ? 'true' : 'false'}>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header"><div className="header-inner wrap">
-        <a href="#" className="wordmark" aria-label="Pranaya Nanda home"><span>PRANAYA <i>NANDA</i></span><small>INTERIORS & SPATIAL STORIES</small></a>
+        <a href="#" className="wordmark" aria-label="Pranaya Nanda home"><span className="wordmark-line"><img className="brand-mark" src="/pranaya-mark.svg" alt="" />PRANAYA <i>NANDA</i></span><small>INTERIORS & SPATIAL STORIES</small></a>
         <nav className="desktop-nav" aria-label="Main navigation">{links}</nav>
         <button className="mobile-toggle" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu size={24}/></button>
       </div></header>
