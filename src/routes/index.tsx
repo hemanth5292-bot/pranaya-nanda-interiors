@@ -8,20 +8,20 @@ export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): { category?: string } => typeof search['category'] === 'string' ? { category: search['category'] } : {},
   head: () => ({
     meta: [
-      { title: 'Interior Designer in Kerala | Pranaya Nanda' },
-      { name: 'description', content: 'Explore home interior design concepts and 3D visualisation by Pranaya Nanda, serving clients across Kerala.' },
+      { title: 'Pranaya Nanda | Home Interior Design Concepts & 3D Visualisation in Kerala' },
+      { name: 'description', content: 'Explore residential interior design concepts and 3D visualisation by Pranaya Nanda for homes across Kerala, including Kochi, Thrissur and Kannur.' },
       { name: 'author', content: 'Pranaya Nanda' },
       { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
       { name: 'googlebot', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-      { property: 'og:title', content: 'Interior Designer in Kerala | Pranaya Nanda' },
-      { property: 'og:description', content: 'Explore home interior design concepts and 3D visualisation by Pranaya Nanda across Kerala.' },
+      { property: 'og:title', content: 'Pranaya Nanda | Home Interior Design Concepts & 3D Visualisation in Kerala' },
+      { property: 'og:description', content: 'Residential interior design concepts and 3D visualisation by Pranaya Nanda for homes across Kerala.' },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/' },
       { property: 'og:site_name', content: 'Pranaya Nanda Interiors' },
       { property: 'og:locale', content: 'en_IN' },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Interior Designer in Kerala | Pranaya Nanda' },
-      { name: 'twitter:description', content: 'Home interior design concepts and 3D visualisation by Pranaya Nanda, serving clients across Kerala.' },
+      { name: 'twitter:title', content: 'Pranaya Nanda | Home Interior Design Concepts & 3D Visualisation in Kerala' },
+      { name: 'twitter:description', content: 'Residential interior design concepts and 3D visualisation by Pranaya Nanda for homes across Kerala, including Kochi, Thrissur and Kannur.' },
     ],
     links: [
       { rel: 'canonical', href: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/' },
@@ -53,6 +53,35 @@ export const Route = createFileRoute('/')({
           },
           areaServed: { '@type': 'AdministrativeArea', name: 'Kerala, India' },
           description: 'Residential interior design concepts and 3D visualisation for homes across Kerala.'
+        })
+      },
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What does Pranaya Nanda Interiors focus on?',
+              acceptedAnswer: { '@type': 'Answer', text: 'The portfolio focuses on residential interior design concepts, design direction and 3D visualisation for homes.' }
+            },
+            {
+              '@type': 'Question',
+              name: 'Where does Pranaya Nanda offer interior design services?',
+              acceptedAnswer: { '@type': 'Answer', text: 'The portfolio presents residential interior design concepts for homes across Kerala, including Kochi, Thrissur and Kannur.' }
+            },
+            {
+              '@type': 'Question',
+              name: 'Are the images shown in the portfolio completed client projects?',
+              acceptedAnswer: { '@type': 'Answer', text: 'No. The images are illustrative interior concept samples and are not presented as completed client projects.' }
+            },
+            {
+              '@type': 'Question',
+              name: 'What kinds of home spaces are featured?',
+              acceptedAnswer: { '@type': 'Answer', text: 'The illustrative concepts include living rooms, bedrooms, kitchens and other residential spaces.' }
+            }
+          ]
         })
       },
       {
@@ -98,7 +127,7 @@ function Portfolio() {
     const index = projects.findIndex(project => project.id === selected);
     setSelected(projects[(index + direction + projects.length) % projects.length]?.id ?? null);
   };
-  const links = <><a href="#work" onClick={() => setMobileOpen(false)}>Selected Work</a><a href="#services" onClick={() => setMobileOpen(false)}>Services</a><a href="#about" onClick={() => setMobileOpen(false)}>The Studio</a><a href="#approach" onClick={() => setMobileOpen(false)}>Our Approach</a><a href="#contact" className="nav-enquire" onClick={() => setMobileOpen(false)}>Enquire <ArrowUpRight size={17}/></a></>;
+  const links = <><a href="#work" onClick={() => setMobileOpen(false)}>Selected Work</a><a href="#services" onClick={() => setMobileOpen(false)}>Services</a><a href="#about" onClick={() => setMobileOpen(false)}>The Studio</a><a href="#approach" onClick={() => setMobileOpen(false)}>Our Approach</a><a href="#faq" onClick={() => setMobileOpen(false)}>FAQs</a><a href="#contact" className="nav-enquire" onClick={() => setMobileOpen(false)}>Enquire <ArrowUpRight size={17}/></a></>;
   return (
     <div className="portfolio" ref={rootRef} data-portfolio-version="2" data-hydrated={hydrated ? 'true' : 'false'}>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -132,10 +161,22 @@ function Portfolio() {
           <div className="about-copy" data-reveal><p className="eyebrow">04 / BEHIND THE SPACES</p><h2 id="about-title">A personal<br/>perspective.<br/><em>A lasting feeling.</em></h2><p className="about-lead">A space should be more than beautiful.<br/>It should feel like it belongs to you.</p><p>This portfolio brings together a love for warm materials, thoughtful proportions, and the subtle details that make an interior feel complete.</p><div className="signature">Pranaya Nanda<span>INTERIOR DESIGNER</span></div><a className="text-link" href="#contact">Let’s talk about your space <ArrowUpRight size={19}/></a><p className="draft-note">Design statement preview. Pranaya’s personal story will be added here.</p></div>
         </div></section>
         <section id="approach" className="approach-section wrap" aria-labelledby="approach-title"><div className="section-heading" data-reveal><div><p className="eyebrow">05 / THE DESIGN LANGUAGE</p><h2 id="approach-title">Considered.<br/><em>From the beginning.</em></h2></div><p>Interior design concepts and visual direction for homes across Kerala, including Kochi, Thrissur and Kannur.</p></div><div className="approach-grid">{[{number:'01',title:'Listen to the space.',text:'Begin with the way a room is lived in. Its rhythm, its light, and the feeling it should hold.'},{number:'02',title:'Find the balance.',text:'Bring form and function into conversation. Pair natural textures with clear, purposeful proportions.'},{number:'03',title:'Refine the details.',text:'Consider the things that are felt as much as seen. A material junction. A softer light. A quiet finishing touch.'}].map(item => <div className="approach-card" key={item.number} data-reveal><span>{item.number}</span><Plus size={18} strokeWidth={1}/><h3>{item.title}</h3><p>{item.text}</p></div>)}</div></section>
-        <section className="tools-section" aria-labelledby="tools-title"><div className="wrap"><div className="tools-heading" data-reveal><p className="eyebrow">06 / THE CREATIVE TOOLKIT</p><h2 id="tools-title">Imagination, made <em>tangible.</em></h2><p>Explore interior design concepts, spatial planning and visualisation for your home.</p></div><div className="tools-grid">{[{name:'3ds Max',detail:'3D MODELLING',icon:Box},{name:'V-Ray',detail:'VISUALISATION',icon:Sun},{name:'Corona Renderer',detail:'RENDERING',icon:Layers},{name:'AutoCAD',detail:'TECHNICAL DRAWING',icon:PenTool},{name:'Photoshop',detail:'POST-PRODUCTION',icon:Image}].map(tool => <div className="tool" key={tool.name}><tool.icon size={29} strokeWidth={1}/><h3>{tool.name}</h3><span>{tool.detail}</span></div>)}</div></div></section>
-        <section id="contact" className="contact-section" aria-labelledby="contact-title"><div className="wrap"><div className="contact-heading" data-reveal><p className="eyebrow">07 / YOUR NEXT CHAPTER</p><h2 id="contact-title">Great spaces begin<br/>with a <em>conversation.</em></h2><ArrowUpRight className="contact-symbol" strokeWidth={0.6}/></div><div className="contact-bottom"><div><p>Have a space in mind?<br/>Start with a design conversation.</p><span>EMAIL OR CALL PRANAYA DIRECTLY</span></div><div className="contact-placeholder"><p><span>EMAIL</span><a className="contact-link" href="mailto:pranayananda.96@gmail.com">pranayananda.96@gmail.com</a><ArrowUpRight size={19}/></p><p><span>PHONE</span><a className="contact-link" href="tel:+917025024336">+91 70250 24336</a><ArrowUpRight size={19}/></p><small>For interior design enquiries across Kerala, email or call Pranaya directly.</small></div></div></div></section>
+        <section id="faq" className="faq-section wrap" aria-labelledby="faq-title">
+          <div className="section-heading" data-reveal>
+            <div><p className="eyebrow">07 / COMMON QUESTIONS</p><h2 id="faq-title">A few things,<br/><em>made clear.</em></h2></div>
+            <p>Helpful information about the portfolio, design focus and service area.</p>
+          </div>
+          <div className="faq-list">
+            <details><summary>What does Pranaya Nanda Interiors focus on?</summary><p>The portfolio focuses on residential interior design concepts, design direction and 3D visualisation for homes.</p></details>
+            <details><summary>Where does Pranaya Nanda offer interior design services?</summary><p>The portfolio presents residential interior design concepts for homes across Kerala, including Kochi, Thrissur and Kannur.</p></details>
+            <details><summary>Are the images shown in the portfolio completed client projects?</summary><p>No. The images are illustrative interior concept samples and are not presented as completed client projects.</p></details>
+            <details><summary>What kinds of home spaces are featured?</summary><p>The illustrative concepts include living rooms, bedrooms, kitchens and other residential spaces.</p></details>
+          </div>
+        </section>
+        <section className="tools-section" aria-labelledby="tools-title"><div className="wrap"><div className="tools-heading" data-reveal><p className="eyebrow">06 / THE CREATIVE TOOLKIT</p><h2 id="tools-title">Imagination, made <em>tangible.</em></h2><p>Explore residential interior design concepts and 3D visualisation for your home.</p></div><div className="tools-grid">{[{name:'3ds Max',detail:'3D MODELLING',icon:Box},{name:'V-Ray',detail:'VISUALISATION',icon:Sun},{name:'Corona Renderer',detail:'RENDERING',icon:Layers},{name:'AutoCAD',detail:'DESIGN SOFTWARE',icon:PenTool},{name:'Photoshop',detail:'POST-PRODUCTION',icon:Image}].map(tool => <div className="tool" key={tool.name}><tool.icon size={29} strokeWidth={1}/><h3>{tool.name}</h3><span>{tool.detail}</span></div>)}</div></div></section>
+        <section id="contact" className="contact-section" aria-labelledby="contact-title"><div className="wrap"><div className="contact-heading" data-reveal><p className="eyebrow">08 / YOUR NEXT CHAPTER</p><h2 id="contact-title">Great spaces begin<br/>with a <em>conversation.</em></h2><ArrowUpRight className="contact-symbol" strokeWidth={0.6}/></div><div className="contact-bottom"><div><p>Have a space in mind?<br/>Start with a design conversation.</p><span>EMAIL OR CALL PRANAYA DIRECTLY</span></div><div className="contact-placeholder"><p><span>EMAIL</span><a className="contact-link" href="mailto:pranayananda.96@gmail.com">pranayananda.96@gmail.com</a><ArrowUpRight size={19}/></p><p><span>PHONE</span><a className="contact-link" href="tel:+917025024336">+91 70250 24336</a><ArrowUpRight size={19}/></p><small>For interior design enquiries across Kerala, email or call Pranaya directly.</small></div></div></div></section>
       </main>
-      <footer className="site-footer"><div className="wrap"><div className="footer-top"><a href="#" className="wordmark" aria-label="Pranaya Nanda back to top"><span>PRANAYA <i>NANDA</i></span><small>INTERIORS & SPATIAL STORIES</small></a><p>Thoughtfully designed.<br/><em>Beautifully lived.</em></p><a className="footer-top-link" href="#">Back to top <ArrowUpRight size={18}/></a></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Pranaya Nanda. All rights reserved.</p><nav aria-label="Footer navigation"><a href="#work">Selected Work</a><a href="#services">Services</a><a href="#about">The Studio</a><a href="#contact">Contact</a></nav><span>SPACES WITH SOUL.</span></div></div></footer>
+      <footer className="site-footer"><div className="wrap"><div className="footer-top"><a href="#" className="wordmark" aria-label="Pranaya Nanda back to top"><span>PRANAYA <i>NANDA</i></span><small>INTERIORS & SPATIAL STORIES</small></a><p>Thoughtfully designed.<br/><em>Beautifully lived.</em></p><a className="footer-top-link" href="#">Back to top <ArrowUpRight size={18}/></a></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Pranaya Nanda. All rights reserved.</p><nav aria-label="Footer navigation"><a href="#work">Selected Work</a><a href="#services">Services</a><a href="#about">The Studio</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><span>SPACES WITH SOUL.</span></div></div></footer>
       <Dialog open={!!selectedProject} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="lightbox" onKeyDown={event => { if (event.key === 'ArrowRight') moveImage(1); if (event.key === 'ArrowLeft') moveImage(-1); }}>
         <div className="lightbox-heading"><p className="eyebrow">THE COLLECTION / {selectedProject?.category}</p><DialogTitle>{selectedProject?.title ?? 'View space'}</DialogTitle><DialogDescription>Illustrative render, not an actual project. Use the arrows to explore or Escape to close.</DialogDescription></div>
         {selectedProject && <img src={selectedProject.image} alt={selectedProject.alt} width={1472} height={1104}/>}
