@@ -1,10 +1,20 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { cp, access, readFile, writeFile } from "node:fs/promises";
+
+const sourceImages = "public/images";
+const outputImages = ".output/public/images";
+
+try {
+  await access(sourceImages);
+  await cp(sourceImages, outputImages, { recursive: true, force: true });
+  console.log("Copied portfolio images into the generated public directory.");
+} catch (error) {
+  if (error?.code !== "ENOENT") throw error;
+  console.log("No public/images folder in this branch; skipping the optional image copy.");
+}
 
 const configPath = ".output/server/wrangler.json";
-
 const config = JSON.parse(await readFile(configPath, "utf8"));
 config.previews ??= {};
 
 await writeFile(configPath, JSON.stringify(config, null, 2) + "\n");
-
 console.log("Added previews configuration to generated Wrangler config.");
