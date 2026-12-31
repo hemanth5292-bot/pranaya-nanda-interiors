@@ -6,14 +6,53 @@ import { categories, projects, filterProjects, resolveCategory } from '@/lib/por
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): { category?: string } => typeof search['category'] === 'string' ? { category: search['category'] } : {},
-  head: () => ({ meta: [
-    { title: 'Pranaya Nanda Interiors — Spaces with Soul' },
-    { name: 'description', content: 'The interior design portfolio of Pranaya Nanda. Explore bedrooms, modular kitchens, living spaces and thoughtful special spaces.' },
-    { property: 'og:title', content: 'Pranaya Nanda Interiors — Spaces with Soul' },
-    { property: 'og:description', content: 'Warmth in every material. Intention in every detail. Explore the interior design portfolio of Pranaya Nanda.' },
-    { property: 'og:type', content: 'website' },
-    { name: 'twitter:card', content: 'summary_large_image' },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: 'Pranaya Nanda | Interior Design Portfolio & Spatial Stories' },
+      { name: 'description', content: 'Explore Pranaya Nanda’s interior design portfolio: thoughtfully composed living spaces, bedrooms, kitchens and warm, contemporary interiors.' },
+      { name: 'author', content: 'Pranaya Nanda' },
+      { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
+      { name: 'googlebot', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
+      { property: 'og:title', content: 'Pranaya Nanda | Interior Design Portfolio & Spatial Stories' },
+      { property: 'og:description', content: 'Warmth in every material. Intention in every detail. Discover the interior design portfolio of Pranaya Nanda.' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/' },
+      { property: 'og:site_name', content: 'Pranaya Nanda Interiors' },
+      { property: 'og:locale', content: 'en_IN' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'Pranaya Nanda | Interior Design Portfolio' },
+      { name: 'twitter:description', content: 'Thoughtfully composed interiors and spatial stories by Pranaya Nanda.' },
+    ],
+    links: [
+      { rel: 'canonical', href: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+    ],
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: 'Pranaya Nanda',
+          jobTitle: 'Interior Designer',
+          url: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/',
+          email: 'pranayananda.96@gmail.com',
+          telephone: '+91 70250 24336',
+          knowsAbout: ['Interior design', 'Residential interiors', 'Spatial design', '3D visualisation']
+        })
+      },
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Pranaya Nanda Interiors',
+          url: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/',
+          inLanguage: 'en-IN'
+        })
+      }
+    ],
+  }),
   component: Portfolio,
 });
 
@@ -50,7 +89,7 @@ function Portfolio() {
     <div className="portfolio" ref={rootRef} data-portfolio-version="2" data-hydrated={hydrated ? 'true' : 'false'}>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header"><div className="header-inner wrap">
-        <a href="#" className="wordmark" aria-label="Pranaya Nanda home"><span>PRANAYA <i>NANDA</i></span><small>INTERIORS & SPATIAL STORIES</small></a>
+        <a href="#" className="wordmark" aria-label="Pranaya Nanda home"><span className="wordmark-line"><img className="brand-mark" src="/pranaya-mark.svg" alt="" />PRANAYA <i>NANDA</i></span><small>INTERIORS & SPATIAL STORIES</small></a>
         <nav className="desktop-nav" aria-label="Main navigation">{links}</nav>
         <button className="mobile-toggle" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu size={24}/></button>
       </div></header>
