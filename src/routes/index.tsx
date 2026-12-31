@@ -9,7 +9,7 @@ export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
       { title: 'Interior Designer in Kerala | Pranaya Nanda' },
-      { name: 'description', content: 'Explore home interior design concepts, thoughtful space planning and 3D visualisation by Pranaya Nanda, serving clients across Kerala.' },
+      { name: 'description', content: 'Explore home interior design concepts and 3D visualisation by Pranaya Nanda, serving clients across Kerala.' },
       { name: 'author', content: 'Pranaya Nanda' },
       { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
       { name: 'googlebot', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
@@ -36,9 +36,7 @@ export const Route = createFileRoute('/')({
           name: 'Pranaya Nanda',
           jobTitle: 'Interior Designer',
           url: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/',
-          email: 'pranayananda.96@gmail.com',
-          telephone: '+91 70250 24336',
-          knowsAbout: ['Interior design', 'Residential interior design', 'Space planning', 'Furniture layout planning', '3D visualisation']
+          knowsAbout: ['Interior design', 'Residential interior design', '3D visualisation']
         })
       },
       {
@@ -54,7 +52,7 @@ export const Route = createFileRoute('/')({
             url: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/'
           },
           areaServed: { '@type': 'AdministrativeArea', name: 'Kerala, India' },
-          description: 'Interior design concepts, space planning and 3D visualisation for residential spaces across Kerala.'
+          description: 'Residential interior design concepts and 3D visualisation for homes across Kerala.'
         })
       },
       {
@@ -128,7 +126,7 @@ function Portfolio() {
           </article>)}</div>
           <div className="collection-note"><p>Images and titles are illustrative layout samples, not Pranaya’s actual project work.</p><span>THOUGHTFULLY COMPOSED. BEAUTIFULLY LIVED.</span></div>
         </section>
-        <section id="services" className="approach-section wrap" aria-labelledby="services-title"><div className="section-heading" data-reveal><div><p className="eyebrow">03 / DESIGN SERVICES</p><h2 id="services-title">A clear idea.<br/><em>Beautifully planned.</em></h2></div><p>Thoughtful interior design ideas for homes across Kerala. Explore the design approach and get in touch to discuss your space and requirements.</p></div><div className="approach-grid"><div className="approach-card" data-reveal><span>01</span><Plus size={18} strokeWidth={1}/><h3>Space & layout planning.</h3><p>Thoughtful room layouts and furniture placement to help make better use of the space you have.</p></div><div className="approach-card" data-reveal><span>02</span><Plus size={18} strokeWidth={1}/><h3>Interior design concepts.</h3><p>Coordinated design direction for living rooms, bedrooms, kitchens and complete home interiors.</p></div><div className="approach-card" data-reveal><span>03</span><Plus size={18} strokeWidth={1}/><h3>Design visualisation.</h3><p>Visual direction and 3D views to help you explore how your interior could look and feel.</p></div></div><div className="collection-note"><p>Every home has its own needs. Get in touch to discuss the scope and approach for your project.</p><span>KERALA · KOCHI · THRISSUR · KANNUR</span></div></section>
+        <section id="services" className="approach-section wrap" aria-labelledby="services-title"><div className="section-heading" data-reveal><div><p className="eyebrow">03 / DESIGN SERVICES</p><h2 id="services-title">A clear idea.<br/><em>Beautifully planned.</em></h2></div><p>Thoughtful interior design ideas for homes across Kerala. Explore the design approach and get in touch to discuss your space and requirements.</p></div><div className="approach-grid"><div className="approach-card" data-reveal><span>01</span><Plus size={18} strokeWidth={1}/><h3>Residential interiors.</h3><p>Explore thoughtful design directions for living rooms, bedrooms, kitchens and other home spaces.</p></div><div className="approach-card" data-reveal><span>02</span><Plus size={18} strokeWidth={1}/><h3>Design direction.</h3><p>Bring materials, colours, textures and lighting together in a cohesive interior concept.</p></div><div className="approach-card" data-reveal><span>03</span><Plus size={18} strokeWidth={1}/><h3>Design visualisation.</h3><p>Visual direction and 3D views to help you explore how your interior could look and feel.</p></div></div><div className="collection-note"><p>Every home has its own needs. Get in touch to discuss the scope and approach for your project.</p><span>KERALA · KOCHI · THRISSUR · KANNUR</span></div></section>
         <section id="about" className="about-section" aria-labelledby="about-title"><div className="wrap about-inner">
           <div className="about-image" data-reveal><div className="about-frame"><img src={projects[3]?.image} alt={projects[3]?.alt} loading="lazy" width={1472} height={1104}/><span className="image-index">THE BEAUTY OF A QUIET CORNER</span></div><p>Material. Light. A moment of stillness. <span>Illustrative render</span></p></div>
           <div className="about-copy" data-reveal><p className="eyebrow">04 / BEHIND THE SPACES</p><h2 id="about-title">A personal<br/>perspective.<br/><em>A lasting feeling.</em></h2><p className="about-lead">A space should be more than beautiful.<br/>It should feel like it belongs to you.</p><p>This portfolio brings together a love for warm materials, thoughtful proportions, and the subtle details that make an interior feel complete.</p><div className="signature">Pranaya Nanda<span>INTERIOR DESIGNER</span></div><a className="text-link" href="#contact">Let’s talk about your space <ArrowUpRight size={19}/></a><p className="draft-note">Design statement preview. Pranaya’s personal story will be added here.</p></div>
