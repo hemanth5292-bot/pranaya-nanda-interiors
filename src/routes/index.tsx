@@ -38,8 +38,23 @@ export const Route = createFileRoute('/')({
           url: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/',
           email: 'pranayananda.96@gmail.com',
           telephone: '+91 70250 24336',
-          knowsAbout: ['Interior design', 'Residential interior design', 'Space planning', 'Furniture layout planning', '2D interior drawings', '3D visualisation'],
-          areaServed: { '@type': 'AdministrativeArea', name: 'Kerala, India' }
+          knowsAbout: ['Interior design', 'Residential interior design', 'Space planning', 'Furniture layout planning', '3D visualisation']
+        })
+      },
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: 'Residential interior design',
+          serviceType: 'Home interior design',
+          provider: {
+            '@type': 'Person',
+            name: 'Pranaya Nanda',
+            url: 'https://pranaya-nanda-interiors.hemanth5292.workers.dev/'
+          },
+          areaServed: { '@type': 'AdministrativeArea', name: 'Kerala, India' },
+          description: 'Interior design concepts, space planning and 3D visualisation for residential spaces across Kerala.'
         })
       },
       {
