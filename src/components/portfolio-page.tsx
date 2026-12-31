@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import { projects, categories, filterProjects } from '@/lib/portfolio';
@@ -12,6 +13,8 @@ const nav = [
 ] as const;
 
 export function PortfolioPage({ page }: { page: PageName }) {
+  const [category, setCategory] = useState('All Projects');
+  const visibleProjects = filterProjects(category);
   const titles = {
     projects: <>Spaces, thoughtfully <em>collected.</em></>,
     about: <>A personal perspective.<br/><em>A lasting feeling.</em></>,
@@ -27,8 +30,8 @@ export function PortfolioPage({ page }: { page: PageName }) {
     <main id="main" className="subpage-main">
       <div className="subpage-heading wrap"><p className="eyebrow">PRANAYA NANDA / {page.toUpperCase()}</p><h1>{titles[page]}</h1><p className="subpage-intro">{page==='projects'?'A considered collection of interiors, materials and everyday moments.':page==='about'?'An appreciation for warm materials, thoughtful proportions and the details that make a space feel complete.':page==='approach'?'A thoughtful design language shaped by listening, balance and considered details.':'Have a space in mind? Start a conversation about what it could become.'}</p></div>
       {page==='projects' && <section className="subpage-projects wrap">
-        <div className="filter-row"><Link to="/projects" className="filter active">All Projects<sup>{projects.length.toString().padStart(2,'0')}</sup></Link>{categories.filter(c=>c!=='All Projects').map(c=><span className="filter" key={c}>{c}<sup>{filterProjects(c).length.toString().padStart(2,'0')}</sup></span>)}</div>
-        <div className="project-grid">{projects.map((project,index)=><article className="project-card" key={project.id}><div className="project-image"><img src={project.image} alt={project.alt} loading="lazy"/><span className="image-index">{String(index+1).padStart(2,'0')} / THE COLLECTION</span></div><div className="project-caption"><div><p>{project.category}</p><h3>{project.title}</h3></div></div></article>)}</div>
+        <div className="filter-row" aria-label="Filter projects">{categories.map(c=><button type="button" key={c} aria-pressed={category===c} className={category===c?'filter active':'filter'} onClick={()=>setCategory(c)}>{c}<sup>{filterProjects(c).length.toString().padStart(2,'0')}</sup></button>)}</div>
+        <div className="project-grid">{visibleProjects.map((project,index)=><article className="project-card" key={project.id}><div className="project-image"><img src={project.image} alt={project.alt} loading="lazy"/><span className="image-index">{String(index+1).padStart(2,'0')} / THE COLLECTION</span></div><div className="project-caption"><div><p>{project.category}</p><h3>{project.title}</h3></div></div></article>)}</div>
         <p className="collection-note">The existing portfolio images and project descriptions are retained.</p>
       </section>}
       {page==='about' && <section className="subpage-feature wrap"><img src={projects[3]?.image} alt={projects[3]?.alt} loading="lazy"/><div><p className="eyebrow">BEHIND THE SPACES</p><h2>More than beautiful.<br/><em>Made to belong.</em></h2><p>A space should be more than beautiful. It should feel like it belongs to you.</p><p>This portfolio brings together a love for warm materials, thoughtful proportions, and the subtle details that make an interior feel complete.</p><p className="signature">Pranaya Nanda<span>INTERIOR DESIGNER</span></p><small>Personal profile details can be added when supplied by the designer.</small></div></section>}
