@@ -1,4 +1,4 @@
-name: Validate Kerala preview
+name: Validate Kerala preview # verifies the isolated branch build
 
 on:
   push:
