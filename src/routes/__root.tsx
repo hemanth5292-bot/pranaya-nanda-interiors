@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Interior Designer in Kerala | Pranaya Nanda" },
-      { name: "description", content: "Explore home interior design concepts, thoughtful space planning and 3D visualisation by Pranaya Nanda, serving clients across Kerala." },
+      { name: "description", content: "Explore home interior design concepts and 3D visualisation by Pranaya Nanda, serving clients across Kerala." },
       { name: "author", content: "Pranaya Nanda" },
       { property: "og:title", content: "Interior Designer in Kerala | Pranaya Nanda" },
       { property: "og:description", content: "Home interior design concepts and 3D visualisation by Pranaya Nanda, serving clients across Kerala." },
