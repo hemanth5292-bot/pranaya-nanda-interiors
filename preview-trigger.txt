@@ -1,1 +1,1 @@
-Trigger Cloudflare preview build
+Trigger Cloudflare preview build after correcting the generated dist paths.
